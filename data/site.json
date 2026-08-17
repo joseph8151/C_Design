@@ -1,0 +1,18 @@
+{
+  "_readme": "관리자 편집용 파일입니다. 이 파일의 값만 바꾸면 홈페이지 숫자/연락처가 반영됩니다. 코드 수정 불필요.",
+
+  "statsArePlaceholders": true,
+  "_statsNote": "아래 숫자는 실제 실적이 아닌 임시 표시값(placeholder)입니다. 실제 수치를 확인한 뒤 값을 바꾸고 statsArePlaceholders 를 false 로 변경하세요. 값을 비워두면(\"\") 화면에 '—' 로 표시됩니다.",
+  "stats": [
+    { "value": "120+", "label": "Projects" },
+    { "value": "45+", "label": "Brands" },
+    { "value": "15+", "label": "Industries" },
+    { "value": "10+", "label": "Years Experience" }
+  ],
+
+  "contact": {
+    "email": "hello@certodesign.com",
+    "phone": "+82 (0)0 0000 0000",
+    "location": "Seoul, Republic of Korea"
+  }
+}

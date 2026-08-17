@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CERTO DESIGN — Creative Design Studio / Brand Experience Studio</title>
+<meta name="description" content="CERTO DESIGN은 캐릭터, 팝업스토어, 브랜드 공간, 대형 설치물, 시즌 데코레이션까지 브랜드의 아이디어를 사람들이 직접 경험하는 장면으로 구현하는 크리에이티브 디자인 스튜디오입니다.">
+<meta name="theme-color" content="#f7f5f0">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CERTO DESIGN">
+<meta property="og:title" content="CERTO DESIGN — We Design Experiences.">
+<meta property="og:description" content="From Character to Space. From Idea to Experience. 브랜드의 아이디어를 실제 공간과 경험으로 구현하는 디자인 스튜디오.">
+<meta property="og:image" content="assets/img/works/hero-popup.svg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Scripting flag: every hidden animation start-state is scoped to .js, so the
+     page stays fully readable if the script never runs. -->
+<script>document.documentElement.classList.add("js");</script>
+
+<link rel="icon" href="assets/img/system/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "CERTO DESIGN",
+  "description": "Creative Design Studio / Brand Experience Studio. Brand design, character design, pop-up store, spatial design, exhibition, seasonal decoration and large-scale brand installation.",
+  "areaServed": "KR",
+  "knowsAbout": ["Brand Design","Character Design","Pop-up Store Design","Spatial Design","Exhibition Design","Seasonal Decoration","Visual Merchandising","Brand Installation"]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ===================================================================
+     NAV
+     =================================================================== -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top" aria-label="CERTO DESIGN 홈">
+      <span class="nav__brand-mark">CERTO DESIGN</span>
+      <span class="nav__brand-sub">Creative Design Studio</span>
+    </a>
+
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a href="#work" data-nav>Work</a>
+      <a href="#create" data-nav>What We Create</a>
+      <a href="#seasonal" data-nav>Seasonal</a>
+      <a href="#studio" data-nav>Studio</a>
+    </nav>
+
+    <a class="nav__cta" href="#inquiry">
+      <span>Start a Project</span>
+      <span class="nav__cta-dot" aria-hidden="true"></span>
+    </a>
+
+    <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+      <span class="sr-only">메뉴 열기</span>
+      <span class="nav__burger-bar" aria-hidden="true"></span>
+      <span class="nav__burger-bar" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Fullscreen menu -->
+<div class="menu" id="menu" hidden>
+  <div class="menu__inner">
+    <ul class="menu__list">
+      <li><a href="#work" data-menu-link><span class="index">01</span> Selected Work</a></li>
+      <li><a href="#create" data-menu-link><span class="index">02</span> What We Create</a></li>
+      <li><a href="#popup" data-menu-link><span class="index">03</span> Pop-up</a></li>
+      <li><a href="#character" data-menu-link><span class="index">04</span> Character</a></li>
+      <li><a href="#seasonal" data-menu-link><span class="index">05</span> Seasonal</a></li>
+      <li><a href="#process" data-menu-link><span class="index">06</span> Process</a></li>
+      <li><a href="#studio" data-menu-link><span class="index">07</span> Studio</a></li>
+      <li><a href="#inquiry" data-menu-link><span class="index">08</span> Project Inquiry</a></li>
+    </ul>
+    <div class="menu__foot">
+      <p class="label label--muted">CERTO DESIGN — Brand Experience Studio</p>
+      <p class="menu__mail"><a class="tlink tlink--on" href="mailto:hello@certodesign.com">hello@certodesign.com</a></p>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ===================================================================
+     01 — HERO
+     =================================================================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__meta shell">
+    <span class="label">Creative Design Studio</span>
+    <span class="label label--muted hero__meta-mid">Seoul — Worldwide</span>
+    <span class="label label--muted">Est. Brand Experience</span>
+  </div>
+
+  <h1 class="hero__title display display--mega" id="hero-title">
+    <span class="hero__title-line"><span>CERTO</span></span>
+    <span class="hero__title-line hero__title-line--2"><span>DESIGN</span></span>
+  </h1>
+
+  <!-- Asymmetric collage: different sizes, orientations, overlaps -->
+  <div class="hero__collage" aria-hidden="false">
+    <figure class="hero__item hero__item--a" data-parallax="-0.06">
+      <div class="frame frame--r34">
+        <img src="assets/img/works/hero-popup.svg" alt="브랜드 팝업스토어 파사드 디자인" width="1200" height="1500" fetchpriority="high" decoding="async">
+      </div>
+      <figcaption class="hero__cap"><span class="label">Pop-up</span></figcaption>
+    </figure>
+
+    <figure class="hero__item hero__item--b" data-parallax="0.1">
+      <div class="frame frame--r11">
+        <img src="assets/img/works/hero-character.svg" alt="브랜드 캐릭터 디자인" width="900" height="900" decoding="async">
+      </div>
+      <figcaption class="hero__cap"><span class="label">Character</span></figcaption>
+    </figure>
+
+    <figure class="hero__item hero__item--c" data-parallax="-0.13">
+      <div class="frame frame--r23">
+        <img src="assets/img/works/hero-tree.svg" alt="백화점 대형 크리스마스 트리 설치" width="900" height="1350" decoding="async">
+      </div>
+      <figcaption class="hero__cap"><span class="label">Seasonal</span></figcaption>
+    </figure>
+
+    <figure class="hero__item hero__item--d" data-parallax="0.05">
+      <div class="frame frame--r11">
+        <img src="assets/img/works/hero-object.svg" alt="브랜드 대형 오브제" width="900" height="900" loading="lazy" decoding="async">
+      </div>
+      <figcaption class="hero__cap"><span class="label">Installation</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="hero__statement shell">
+    <div class="hero__statement-type">
+      <p class="hero__lede display display--xl r-lines" data-lines>
+        We Design Experiences.
+      </p>
+      <p class="hero__sub display display--lg">
+        From Character to Space.<br>
+        From Idea to Experience.
+      </p>
+    </div>
+
+    <div class="hero__statement-body">
+      <p class="ko ko--lead measure r-up">
+        캐릭터부터 팝업스토어, 브랜드 공간, 대형 설치물, 시즌 데코레이션까지.
+        CERTO DESIGN은 브랜드의 아이디어를 사람들이 직접 보고, 느끼고, 기억하는 경험으로 구현합니다.
+      </p>
+      <div class="hero__cta r-up" data-delay="1">
+        <a class="btn" href="#work" data-magnetic><span>View Projects</span></a>
+        <a class="btn btn--ghost" href="#inquiry" data-magnetic><span>Start a Project</span></a>
+      </div>
+    </div>
+
+    <figure class="hero__item hero__item--e" data-parallax="0.08">
+      <div class="frame frame--r43">
+        <img src="assets/img/works/hero-space.svg" alt="브랜드 리테일 공간 디자인" width="1400" height="900" loading="lazy" decoding="async">
+      </div>
+      <figcaption class="hero__cap"><span class="label">Space</span></figcaption>
+    </figure>
+
+    <figure class="hero__item hero__item--f" data-parallax="-0.05">
+      <div class="frame frame--r169">
+        <img src="assets/img/works/hero-exhibition.svg" alt="전시 및 이벤트 공간 연출" width="1600" height="900" loading="lazy" decoding="async">
+      </div>
+      <figcaption class="hero__cap"><span class="label">Exhibition</span></figcaption>
+    </figure>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="label">Scroll</span>
+    <span class="hero__scroll-line"></span>
+  </div>
+</section>
+
+<!-- Ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track" data-ticker>
+    <span>Brand Design</span><span>◦</span><span>Character Design</span><span>◦</span>
+    <span>Pop-up Store</span><span>◦</span><span>Spatial Design</span><span>◦</span>
+    <span>Exhibition</span><span>◦</span><span>Christmas &amp; Seasonal</span><span>◦</span>
+    <span>Visual Merchandising</span><span>◦</span><span>Brand Installation</span><span>◦</span>
+    <span>Creative Campaign</span><span>◦</span><span>Custom Object</span><span>◦</span>
+  </div>
+</div>
+
+<!-- ===================================================================
+     02 — WHAT WE CREATE
+     =================================================================== -->
+<section class="section create" id="create" aria-labelledby="create-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="index">(02)</span>
+      <h2 class="label section-head__label" id="create-title">What We Create</h2>
+      <p class="section-head__note">여덟 개의 분야, 하나의 스튜디오.<br>기획부터 설치까지 한 팀이 완성합니다.</p>
+    </div>
+
+    <div class="create__body" data-disciplines>
+      <ul class="create__list">
+        <li class="create__item" data-discipline="character" data-img="assets/img/works/d-character.svg">
+          <button class="create__trigger" type="button" aria-expanded="false">
+            <span class="index create__num">01</span>
+            <span class="create__word display display--xxl">Character</span>
+            <span class="create__desc">
+              <em>Character Design</em>
+              브랜드의 성격과 스토리를 하나의 캐릭터로 구현합니다.
+            </span>
+          </button>
+        </li>
+        <li class="create__item" data-discipline="popup" data-img="assets/img/works/d-popup.svg">
+          <button class="create__trigger" type="button" aria-expanded="false">
+            <span class="index create__num">02</span>
+            <span class="create__word display display--xxl">Pop-up</span>
+            <span class="create__desc">
+              <em>Pop-up Store</em>
+              짧은 시간 안에 강한 인상을 남기는 브랜드 공간을 설계합니다.
+            </span>
+          </button>
+        </li>
+        <li class="create__item" data-discipline="space" data-img="assets/img/works/d-space.svg">
+          <button class="create__trigger" type="button" aria-expanded="false">
+            <span class="index create__num">03</span>
+            <span class="create__word display display--xxl">Space</span>
+            <span class="create__desc">
+              <em>Spatial Design</em>
+              브랜드 아이덴티티를 실제 공간으로 확장합니다.
+            </span>
+          </button>
+        </li>
+        <li class="create__item" data-discipline="seasonal" data-img="assets/img/works/d-seasonal.svg">
+          <button class="create__trigger" type="button" aria-expanded="false">
+            <span class="index create__num">04</span>
+            <span class="create__word display display--xxl">Seasonal</span>
+            <span class="create__desc">
+              <em>Seasonal Design</em>
+              Christmas, Holiday, Seasonal Campaign을 위한 대형 공간 연출과 오브제를 제작합니다.
+            </span>
+          </button>
+        </li>
+        <li class="create__item" data-discipline="installation" data-img="assets/img/works/d-installation.svg">
+          <button class="create__trigger" type="button" aria-expanded="false">
+            <span class="index create__num">05</span>
+            <span class="create__word display display--xxl">Installation</span>
+            <span class="create__desc">
+              <em>Installation</em>
+              공간의 랜드마크가 되는 대형 오브제와 브랜드 설치물을 기획합니다.
+            </span>
+          </button>
+        </li>
+        <li class="create__item" data-discipline="branding" data-img="assets/img/works/d-branding.svg">
+          <button class="create__trigger" type="button" aria-expanded="false">
+            <span class="index create__num">06</span>
+            <span class="create__word display display--xxl">Branding</span>
+            <span class="create__desc">
+              <em>Brand Design</em>
+              로고를 넘어 브랜드의 언어와 세계관 전체를 설계합니다.
+            </span>
+          </button>
+        </li>
+        <li class="create__item" data-discipline="event" data-img="assets/img/works/d-event.svg">
+          <button class="create__trigger" type="button" aria-expanded="false">
+            <span class="index create__num">07</span>
+            <span class="create__word display display--xxl">Event</span>
+            <span class="create__desc">
+              <em>Exhibition / Event</em>
+              전시와 이벤트를 하나의 완결된 장면으로 연출합니다.
+            </span>
+          </button>
+        </li>
+        <li class="create__item" data-discipline="experience" data-img="assets/img/works/d-experience.svg">
+          <button class="create__trigger" type="button" aria-expanded="false">
+            <span class="index create__num">08</span>
+            <span class="create__word display display--xxl">Experience</span>
+            <span class="create__desc">
+              <em>Brand Experience</em>
+              디자인을 넘어 고객이 직접 경험하는 브랜드 순간을 만듭니다.
+            </span>
+          </button>
+        </li>
+      </ul>
+
+      <div class="create__preview" aria-hidden="true">
+        <div class="create__preview-inner">
+          <img src="assets/img/works/d-character.svg" alt="" data-preview-img width="900" height="1100" loading="lazy" decoding="async">
+          <span class="create__preview-tag label" data-preview-tag>Character</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     03 — SELECTED WORKS
+     =================================================================== -->
+<section class="section works" id="work" aria-labelledby="works-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="index">(03)</span>
+      <h2 class="label section-head__label" id="works-title">Selected Works</h2>
+      <p class="section-head__note">Brand spaces, characters, installations<br>and unforgettable experiences.</p>
+    </div>
+  </div>
+
+  <div class="shell">
+    <!-- Row A : one large + one tall, offset -->
+    <div class="works__row works__row--a">
+      <a class="work work--lead zoomable" href="project.html?slug=aurora-popup" data-cursor="View Project">
+        <div class="frame frame--r43">
+          <img src="assets/img/works/w-01.svg" alt="팝업스토어 프로젝트 이미지" width="1600" height="1100" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">Aurora Pop-up Flagship</h3>
+          <dl class="work__facts">
+            <div><dt>Category</dt><dd>Pop-up Store</dd></div>
+            <div><dt>Client</dt><dd>Global Beauty Brand</dd></div>
+            <div><dt>Year</dt><dd>2025</dd></div>
+          </dl>
+          <span class="work__view">View Project <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="work work--tall zoomable" href="project.html?slug=momo-character" data-cursor="View Project">
+        <div class="frame frame--r23">
+          <img src="assets/img/works/w-02.svg" alt="브랜드 캐릭터 IP 프로젝트 이미지" width="900" height="1300" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">MOMO Character Universe</h3>
+          <dl class="work__facts">
+            <div><dt>Category</dt><dd>Character / IP</dd></div>
+            <div><dt>Client</dt><dd>Entertainment Group</dd></div>
+            <div><dt>Year</dt><dd>2025</dd></div>
+          </dl>
+          <span class="work__view">View Project <span class="arrow">→</span></span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Row B : three, staggered -->
+    <div class="works__row works__row--b">
+      <a class="work zoomable" href="project.html?slug=winter-atrium" data-cursor="View Project">
+        <div class="frame frame--r34">
+          <img src="assets/img/works/w-03.svg" alt="백화점 겨울 시즌 설치 프로젝트" width="900" height="1200" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">Winter Atrium</h3>
+          <dl class="work__facts">
+            <div><dt>Category</dt><dd>Seasonal Installation</dd></div>
+            <div><dt>Client</dt><dd>Department Store, Seoul</dd></div>
+            <div><dt>Year</dt><dd>2024</dd></div>
+          </dl>
+          <span class="work__view">View Project <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="work zoomable" href="project.html?slug=orbit-object" data-cursor="View Project">
+        <div class="frame frame--r11">
+          <img src="assets/img/works/w-04.svg" alt="커스텀 조형물 프로젝트" width="900" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">ORBIT Sculpture</h3>
+          <dl class="work__facts">
+            <div><dt>Category</dt><dd>Custom Object</dd></div>
+            <div><dt>Client</dt><dd>Corporate Lobby</dd></div>
+            <div><dt>Year</dt><dd>2024</dd></div>
+          </dl>
+          <span class="work__view">View Project <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="work zoomable" href="project.html?slug=studio-identity" data-cursor="View Project">
+        <div class="frame frame--r11">
+          <img src="assets/img/works/w-05.svg" alt="브랜드 아이덴티티 그래픽 시스템" width="900" height="900" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">Signal Identity System</h3>
+          <dl class="work__facts">
+            <div><dt>Category</dt><dd>Brand Design</dd></div>
+            <div><dt>Client</dt><dd>F&amp;B Group</dd></div>
+            <div><dt>Year</dt><dd>2024</dd></div>
+          </dl>
+          <span class="work__view">View Project <span class="arrow">→</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Row C : full-bleed -->
+  <a class="work work--bleed zoomable" href="project.html?slug=terminal-retail" data-cursor="View Project">
+    <div class="frame frame--r219">
+      <img src="assets/img/works/w-06.svg" alt="대형 리테일 공간 디자인 프로젝트" width="2100" height="900" loading="lazy" decoding="async">
+    </div>
+    <div class="shell work__meta work__meta--bleed">
+      <h3 class="work__name">Terminal — Retail Experience</h3>
+      <dl class="work__facts">
+        <div><dt>Category</dt><dd>Spatial Design</dd></div>
+        <div><dt>Client</dt><dd>Shopping Mall</dd></div>
+        <div><dt>Year</dt><dd>2023</dd></div>
+      </dl>
+      <span class="work__view">View Project <span class="arrow">→</span></span>
+    </div>
+  </a>
+
+  <div class="shell">
+    <!-- Row D : tall left, wide right -->
+    <div class="works__row works__row--d">
+      <a class="work work--tall zoomable" href="project.html?slug=field-campaign" data-cursor="View Project">
+        <div class="frame frame--r34">
+          <img src="assets/img/works/w-08.svg" alt="크리에이티브 캠페인 비주얼" width="900" height="1200" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">FIELD Creative Campaign</h3>
+          <dl class="work__facts">
+            <div><dt>Category</dt><dd>Creative Campaign</dd></div>
+            <div><dt>Client</dt><dd>Fashion Label</dd></div>
+            <div><dt>Year</dt><dd>2023</dd></div>
+          </dl>
+          <span class="work__view">View Project <span class="arrow">→</span></span>
+        </div>
+      </a>
+
+      <a class="work work--wide zoomable" href="project.html?slug=night-exhibition" data-cursor="View Project">
+        <div class="frame frame--r54">
+          <img src="assets/img/works/w-07.svg" alt="전시 공간 연출 프로젝트" width="1200" height="1000" loading="lazy" decoding="async">
+        </div>
+        <div class="work__meta">
+          <h3 class="work__name">Night Garden Exhibition</h3>
+          <dl class="work__facts">
+            <div><dt>Category</dt><dd>Exhibition</dd></div>
+            <div><dt>Client</dt><dd>Cultural Foundation</dd></div>
+            <div><dt>Year</dt><dd>2023</dd></div>
+          </dl>
+          <span class="work__view">View Project <span class="arrow">→</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Horizontal rail — swipe on mobile, drag on desktop -->
+  <div class="rail" data-rail>
+    <div class="shell rail__head">
+      <span class="label">More Work</span>
+      <span class="label label--muted rail__hint">Drag / Swipe →</span>
+    </div>
+    <div class="rail__track" data-rail-track>
+      <a class="rail__item zoomable" href="project.html?slug=holiday-landmark" data-cursor="View Project">
+        <div class="frame frame--r43">
+          <img src="assets/img/works/w-11.svg" alt="홀리데이 랜드마크 설치 프로젝트" width="1600" height="1000" loading="lazy" decoding="async">
+        </div>
+        <span class="rail__name">Holiday Landmark <span class="rail__cat">Seasonal · 2024</span></span>
+      </a>
+      <a class="rail__item zoomable" href="project.html?slug=totem-object" data-cursor="View Project">
+        <div class="frame frame--r34">
+          <img src="assets/img/works/w-12.svg" alt="브랜드 토템 오브제 프로젝트" width="900" height="1250" loading="lazy" decoding="async">
+        </div>
+        <span class="rail__name">Totem Object <span class="rail__cat">Installation · 2024</span></span>
+      </a>
+      <a class="rail__item zoomable" href="project.html?slug=arcade-popup" data-cursor="View Project">
+        <div class="frame frame--r43">
+          <img src="assets/img/works/w-09.svg" alt="아케이드 팝업 프로젝트" width="1200" height="900" loading="lazy" decoding="async">
+        </div>
+        <span class="rail__name">Arcade Pop-up <span class="rail__cat">Pop-up · 2023</span></span>
+      </a>
+      <a class="rail__item zoomable" href="project.html?slug=pebble-mascot" data-cursor="View Project">
+        <div class="frame frame--r11">
+          <img src="assets/img/works/w-10.svg" alt="마스코트 캐릭터 프로젝트" width="900" height="900" loading="lazy" decoding="async">
+        </div>
+        <span class="rail__name">Pebble Mascot <span class="rail__cat">Character · 2023</span></span>
+      </a>
+      <a class="rail__item zoomable" href="project.html?slug=terminal-retail" data-cursor="View Project">
+        <div class="frame frame--r43">
+          <img src="assets/img/works/w-06.svg" alt="리테일 공간 프로젝트" width="2100" height="900" loading="lazy" decoding="async">
+        </div>
+        <span class="rail__name">Terminal Retail <span class="rail__cat">Space · 2023</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================
+     04 — POP-UP
+     =================================================================== -->
+<section class="section popup chapter-ink" id="popup" aria-labelledby="popup-title">
+  <div class="popup__visual">
+    <div class="frame frame--r219">
+      <img src="assets/img/works/f-popup.svg" alt="팝업스토어 공간 전경" width="2100" height="900" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="shell popup__body">
+    <div class="popup__head">
+      <span class="index">(04)</span>
+      <h2 class="popup__title display display--xl r-lines" data-lines id="popup-title">
+        Pop-up is not a store.<br>It is a moment people remember.
+      </h2>
+    </div>
+    <div class="popup__copy">
+      <p class="ko ko--lead measure r-up">
+        브랜드의 세계관을 공간으로 구현합니다.
+        컨셉 기획부터 그래픽, 공간, 오브제, 설치까지 하나의 경험으로 설계합니다.
+      </p>
+    </div>
+  </div>
+
+  <div class="shell">
+    <ol class="steps steps--popup">
+      <li class="steps__item r-up"><span class="steps__num display">01</span><span class="steps__name">Concept</span></li>
+      <li class="steps__item r-up" data-delay="1"><span class="steps__num display">02</span><span class="steps__name">Space</span></li>
+      <li class="steps__item r-up" data-delay="2"><span class="steps__num display">03</span><span class="steps__name">Visual</span></li>
+      <li class="steps__item r-up" data-delay="3"><span class="steps__num display">04</span><span class="steps__name">Object</span></li>
+      <li class="steps__item r-up" data-delay="4"><span class="steps__num display">05</span><span class="steps__name">Installation</span></li>
+      <li class="steps__item r-up" data-delay="5"><span class="steps__num display">06</span><span class="steps__name">Experience</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================================
+     05 — CHARACTER
+     =================================================================== -->
+<section class="section character" id="character" aria-labelledby="character-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="index">(05)</span>
+      <h2 class="label section-head__label" id="character-title">Character Design</h2>
+      <p class="section-head__note">Brand · IP · Mascot · Campaign<br>2D · 3D · Spatial</p>
+    </div>
+
+    <div class="character__intro">
+      <p class="display display--xl character__claim r-lines" data-lines>
+        Characters with a world of their own.
+      </p>
+      <div class="character__aside">
+        <p class="ko measure r-up">
+          캐릭터는 하나의 그림이 아니라 하나의 세계입니다. CERTO DESIGN은 캐릭터의 성격, 표정,
+          비율, 움직임, 세계관을 함께 설계하고 굿즈와 공간, 대형 조형물까지 확장합니다.
+        </p>
+        <ul class="chips r-up" data-delay="1">
+          <li>Brand Character</li>
+          <li>IP Character</li>
+          <li>Mascot</li>
+          <li>Campaign Character</li>
+          <li>3D Character</li>
+          <li>Space Character</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CHARACTER → OBJECT → SPACE → EXPERIENCE -->
+    <ol class="journey">
+      <li class="journey__step r-up">
+        <div class="frame frame--r54">
+          <img src="assets/img/works/j-character.svg" alt="캐릭터 디자인 단계" width="1000" height="800" loading="lazy" decoding="async">
+        </div>
+        <span class="journey__label display display--lg">Character</span>
+        <p class="ko journey__note">성격과 세계관을 가진 하나의 존재로 설계합니다.</p>
+      </li>
+      <li class="journey__step r-up" data-delay="1">
+        <div class="frame frame--r54">
+          <img src="assets/img/works/j-object.svg" alt="캐릭터의 오브제 확장 단계" width="1000" height="800" loading="lazy" decoding="async">
+        </div>
+        <span class="journey__label display display--lg">Object</span>
+        <p class="ko journey__note">굿즈와 조형물로 손에 잡히는 형태가 됩니다.</p>
+      </li>
+      <li class="journey__step r-up" data-delay="2">
+        <div class="frame frame--r54">
+          <img src="assets/img/works/j-space.svg" alt="캐릭터의 공간 확장 단계" width="1000" height="800" loading="lazy" decoding="async">
+        </div>
+        <span class="journey__label display display--lg">Space</span>
+        <p class="ko journey__note">공간의 스케일로 확장되어 브랜드의 장면이 됩니다.</p>
+      </li>
+      <li class="journey__step r-up" data-delay="3">
+        <div class="frame frame--r54">
+          <img src="assets/img/works/j-experience.svg" alt="캐릭터가 경험이 되는 단계" width="1000" height="800" loading="lazy" decoding="async">
+        </div>
+        <span class="journey__label display display--lg">Experience</span>
+        <p class="ko journey__note">사람들이 직접 만나고 기억하는 경험이 됩니다.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================================
+     06 — SEASONAL (dark chapter)
+     =================================================================== -->
+<section class="section seasonal chapter-dark" id="seasonal" aria-labelledby="seasonal-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="index">(06)</span>
+      <h2 class="label section-head__label" id="seasonal-title">Seasonal Magic</h2>
+      <p class="section-head__note">Christmas · Holiday · Seasonal Campaign</p>
+    </div>
+
+    <div class="seasonal__head">
+      <p class="display display--xxl seasonal__claim r-lines" data-lines>
+        We Design<br>the Season.
+      </p>
+      <p class="ko ko--lead measure seasonal__lede r-up">
+        한 시즌을 넘어 오래 기억되는 풍경을 만듭니다. 백화점, 쇼핑몰, 호텔, 기업 로비의
+        가장 중요한 시즌을 위해 대형 트리와 홀리데이 설치물, 공간 연출을 기획하고 제작합니다.
+      </p>
+    </div>
+  </div>
+
+  <div class="seasonal__gallery">
+    <figure class="seasonal__hero">
+      <div class="frame frame--r219">
+        <img src="assets/img/works/f-seasonal.svg" alt="백화점 홀리데이 대형 설치 전경" width="2100" height="900" loading="lazy" decoding="async">
+      </div>
+    </figure>
+    <div class="shell seasonal__pair">
+      <figure class="r-up">
+        <div class="frame frame--r34">
+          <img src="assets/img/works/f-seasonal-2.svg" alt="대형 크리스마스 트리" width="900" height="1200" loading="lazy" decoding="async">
+        </div>
+      </figure>
+      <figure class="r-up" data-delay="2">
+        <div class="frame frame--r34">
+          <img src="assets/img/works/f-seasonal-3.svg" alt="홀리데이 오브제 데코레이션" width="900" height="1200" loading="lazy" decoding="async">
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="shell">
+    <ul class="seasonal__list">
+      <li class="r-up"><span class="index">01</span> Christmas Tree</li>
+      <li class="r-up" data-delay="1"><span class="index">02</span> Holiday Installation</li>
+      <li class="r-up" data-delay="2"><span class="index">03</span> Seasonal Decoration</li>
+      <li class="r-up" data-delay="3"><span class="index">04</span> Shopping Mall Display</li>
+      <li class="r-up" data-delay="4"><span class="index">05</span> Hotel Decoration</li>
+      <li class="r-up" data-delay="5"><span class="index">06</span> Brand Holiday Campaign</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================================================================
+     07 — FROM SKETCH TO REALITY
+     =================================================================== -->
+<section class="section process" id="process" aria-labelledby="process-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="index">(07)</span>
+      <h2 class="label section-head__label" id="process-title">From Idea to Reality</h2>
+      <p class="section-head__note">스케치에서 현장 설치까지<br>하나의 팀이 끝까지 책임집니다.</p>
+    </div>
+
+    <p class="display display--mega process__claim r-lines" data-lines>
+      From Sketch<br>to Reality.
+    </p>
+
+    <ol class="process__list">
+      <li class="process__step r-up">
+        <span class="process__num display">01</span>
+        <div class="process__text">
+          <h3 class="process__name">Discover</h3>
+          <p class="ko">브랜드와 프로젝트의 목적을 이해합니다.</p>
+        </div>
+        <div class="process__media frame frame--r43">
+          <img src="assets/img/works/p-01.svg" alt="리서치와 컨셉 스케치" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+      </li>
+      <li class="process__step r-up">
+        <span class="process__num display">02</span>
+        <div class="process__text">
+          <h3 class="process__name">Concept</h3>
+          <p class="ko">아이디어와 비주얼 방향을 만듭니다.</p>
+        </div>
+        <div class="process__media frame frame--r43">
+          <img src="assets/img/works/p-02.svg" alt="컨셉 개발과 3D 스터디" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+      </li>
+      <li class="process__step r-up">
+        <span class="process__num display">03</span>
+        <div class="process__text">
+          <h3 class="process__name">Design</h3>
+          <p class="ko">그래픽, 공간, 캐릭터, 오브제를 설계합니다.</p>
+        </div>
+        <div class="process__media frame frame--r43">
+          <img src="assets/img/works/p-03.svg" alt="공간 및 그래픽 설계" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+      </li>
+      <li class="process__step r-up">
+        <span class="process__num display">04</span>
+        <div class="process__text">
+          <h3 class="process__name">Production</h3>
+          <p class="ko">실제 제작 가능한 형태로 발전시킵니다.</p>
+        </div>
+        <div class="process__media frame frame--r43">
+          <img src="assets/img/works/p-04.svg" alt="제작 도면과 목업" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+      </li>
+      <li class="process__step r-up">
+        <span class="process__num display">05</span>
+        <div class="process__text">
+          <h3 class="process__name">Installation</h3>
+          <p class="ko">현장에서 완성합니다.</p>
+        </div>
+        <div class="process__media frame frame--r43">
+          <img src="assets/img/works/p-05.svg" alt="현장 설치 과정" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+      </li>
+      <li class="process__step r-up">
+        <span class="process__num display">06</span>
+        <div class="process__text">
+          <h3 class="process__name">Experience</h3>
+          <p class="ko">사람들이 직접 경험하는 공간이 됩니다.</p>
+        </div>
+        <div class="process__media frame frame--r43">
+          <img src="assets/img/works/p-06.svg" alt="완성된 브랜드 경험" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================================
+     08 — MANIFESTO
+     =================================================================== -->
+<section class="manifesto chapter-ink" aria-labelledby="manifesto-title">
+  <div class="shell manifesto__inner">
+    <h2 class="display display--mega manifesto__title" id="manifesto-title">
+      One Studio.<br>Endless<br>Possibilities.
+    </h2>
+    <p class="manifesto__rotator" aria-hidden="true">
+      <span data-rotator
+        data-words="Character.|Space.|Pop-up.|Installation.|Seasonal.|Brand Experience.">Character.</span>
+    </p>
+    <p class="sr-only">Character. Space. Pop-up. Installation. Seasonal. Brand Experience.</p>
+  </div>
+</section>
+
+<!-- ===================================================================
+     09 — WHO WE WORK WITH
+     =================================================================== -->
+<section class="section section--tight industries" aria-labelledby="industries-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="index">(08)</span>
+      <h2 class="label section-head__label" id="industries-title">Who We Work With</h2>
+      <p class="section-head__note">From emerging brands to<br>large-scale commercial spaces.</p>
+    </div>
+    <ul class="industries__list">
+      <li class="r-up">Retail</li>
+      <li class="r-up">Fashion</li>
+      <li class="r-up">Beauty</li>
+      <li class="r-up">F&amp;B</li>
+      <li class="r-up">Hotel</li>
+      <li class="r-up">Department Store</li>
+      <li class="r-up">Shopping Mall</li>
+      <li class="r-up">Entertainment</li>
+      <li class="r-up">Corporate</li>
+      <li class="r-up">Public Space</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================================================================
+     10 — PROJECT SCALE
+     =================================================================== -->
+<section class="section scale" aria-labelledby="scale-title">
+  <div class="shell">
+    <div class="section-head">
+      <span class="index">(09)</span>
+      <h2 class="label section-head__label" id="scale-title">Project Scale</h2>
+      <p class="section-head__note">손에 잡히는 오브제부터<br>도시의 랜드마크까지.</p>
+    </div>
+
+    <ol class="scale__bars">
+      <li class="scale__bar r-up" style="--s: 0.16"><span class="scale__mark"></span><span class="scale__name">Small Object</span></li>
+      <li class="scale__bar r-up" style="--s: 0.28"><span class="scale__mark"></span><span class="scale__name">Brand Character</span></li>
+      <li class="scale__bar r-up" style="--s: 0.42"><span class="scale__mark"></span><span class="scale__name">Pop-up</span></li>
+      <li class="scale__bar r-up" style="--s: 0.58"><span class="scale__mark"></span><span class="scale__name">Retail Space</span></li>
+      <li class="scale__bar r-up" style="--s: 0.72"><span class="scale__mark"></span><span class="scale__name">Event</span></li>
+      <li class="scale__bar r-up" style="--s: 0.88"><span class="scale__mark"></span><span class="scale__name">Large Installation</span></li>
+      <li class="scale__bar r-up" style="--s: 1"><span class="scale__mark"></span><span class="scale__name">Seasonal Landmark</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================================
+     11 — NUMBERS (admin editable — data/site.json)
+     =================================================================== -->
+<section class="section section--tight numbers" aria-labelledby="numbers-title">
+  <div class="shell">
+    <h2 class="sr-only" id="numbers-title">Studio in numbers</h2>
+    <ol class="numbers__list" data-stats>
+      <!-- Values are injected from data/site.json. See README — replace the
+           placeholder figures with verified numbers before launch. -->
+      <li class="numbers__item r-up">
+        <span class="numbers__value display display--xxl" data-stat-value>—</span>
+        <span class="label numbers__label" data-stat-label>Projects</span>
+      </li>
+      <li class="numbers__item r-up" data-delay="1">
+        <span class="numbers__value display display--xxl" data-stat-value>—</span>
+        <span class="label numbers__label" data-stat-label>Brands</span>
+      </li>
+      <li class="numbers__item r-up" data-delay="2">
+        <span class="numbers__value display display--xxl" data-stat-value>—</span>
+        <span class="label numbers__label" data-stat-label>Industries</span>
+      </li>
+      <li class="numbers__item r-up" data-delay="3">
+        <span class="numbers__value display display--xxl" data-stat-value>—</span>
+        <span class="label numbers__label" data-stat-label>Years Experience</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================================================================
+     12 — ABOUT
+     =================================================================== -->
+<section class="section about" id="studio" aria-labelledby="about-title">
+  <div class="shell about__inner">
+    <div class="about__text">
+      <div class="section-head">
+        <span class="index">(10)</span>
+        <h2 class="label section-head__label" id="about-title">About Certo</h2>
+      </div>
+      <p class="display display--xl about__claim r-lines" data-lines>
+        We make<br>ideas visible.
+      </p>
+      <div class="about__copy stack">
+        <p class="ko ko--lead measure r-up">
+          CERTO DESIGN은 브랜드의 아이디어를 그래픽에 머무르게 하지 않습니다.
+        </p>
+        <p class="ko measure r-up" data-delay="1">
+          캐릭터가 되고, 공간이 되고, 오브제가 되고, 팝업스토어가 되고,
+          사람들이 직접 경험하는 장면이 됩니다.
+          우리는 디자인을 통해 브랜드의 세계를 현실로 만듭니다.
+        </p>
+        <p class="r-up" data-delay="2">
+          <a class="tlink tlink--on label" href="#inquiry">Work With Us <span class="arrow">→</span></a>
+        </p>
+      </div>
+    </div>
+    <figure class="about__media" data-parallax="0.06">
+      <div class="frame frame--r34">
+        <img src="assets/img/works/f-about.svg" alt="CERTO DESIGN 스튜디오 작업" width="1050" height="1400" loading="lazy" decoding="async">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================================================================
+     13 — PROJECT INQUIRY
+     =================================================================== -->
+<section class="section inquiry chapter-ink" id="inquiry" aria-labelledby="inquiry-title">
+  <div class="shell">
+    <div class="inquiry__head">
+      <span class="index">(11)</span>
+      <h2 class="display display--mega inquiry__title r-lines" data-lines id="inquiry-title">
+        Have an idea?<br>Let's make it real.
+      </h2>
+      <p class="ko ko--lead measure inquiry__lede r-up">
+        프로젝트의 규모와 단계에 상관없이 편하게 문의해 주세요.
+        아이디어 단계라면 컨셉부터 함께 정리해 드립니다.
+      </p>
+    </div>
+
+    <form class="form" data-form novalidate>
+      <div class="form__grid">
+        <div class="field">
+          <label for="f-company">Company / Brand</label>
+          <input id="f-company" name="company" type="text" autocomplete="organization" required>
+        </div>
+        <div class="field">
+          <label for="f-name">Name <span class="field__req">*</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+        </div>
+        <div class="field">
+          <label for="f-email">Email <span class="field__req">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-type">Project Type</label>
+          <select id="f-type" name="projectType">
+            <option value="">Select</option>
+            <option>Brand Design</option>
+            <option>Character</option>
+            <option>Pop-up Store</option>
+            <option>Spatial Design</option>
+            <option>Christmas / Seasonal</option>
+            <option>Installation</option>
+            <option>Event</option>
+            <option>Others</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-budget">Budget Range</label>
+          <select id="f-budget" name="budget">
+            <option value="">Select</option>
+            <option>~ 3,000만원</option>
+            <option>3,000만원 ~ 1억원</option>
+            <option>1억원 ~ 3억원</option>
+            <option>3억원 이상</option>
+            <option>미정 / 상담 후 결정</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-location">Project Location</label>
+          <input id="f-location" name="location" type="text" placeholder="Seoul, Korea">
+        </div>
+        <div class="field">
+          <label for="f-schedule">Desired Schedule</label>
+          <input id="f-schedule" name="schedule" type="text" placeholder="2026.03 — 2026.06">
+        </div>
+        <div class="field field--full">
+          <label for="f-desc">Project Description</label>
+          <textarea id="f-desc" name="description" rows="5" placeholder="프로젝트의 목적, 공간, 규모, 참고 이미지 등 알려주시면 더 정확한 제안이 가능합니다."></textarea>
+        </div>
+      </div>
+
+      <div class="form__foot">
+        <p class="form__note ko">
+          접수 후 영업일 기준 2일 이내에 담당자가 연락드립니다.
+          <a class="tlink tlink--on" href="mailto:hello@certodesign.com">hello@certodesign.com</a>
+        </p>
+        <button class="btn btn--lg btn--light" type="submit" data-magnetic><span>Start a Project</span></button>
+      </div>
+
+      <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ===================================================================
+     FOOTER
+     =================================================================== -->
+<footer class="footer chapter-ink" aria-labelledby="footer-title">
+  <div class="shell">
+    <h2 class="sr-only" id="footer-title">사이트 정보</h2>
+    <div class="footer__top">
+      <p class="footer__mark display display--xxl">CERTO<br>DESIGN</p>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <p class="label label--muted">Studio</p>
+          <ul class="stack-sm">
+            <li><a class="tlink" href="#work">Selected Work</a></li>
+            <li><a class="tlink" href="#create">What We Create</a></li>
+            <li><a class="tlink" href="#studio">About</a></li>
+            <li><a class="tlink" href="#inquiry">Project Inquiry</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="label label--muted">Expertise</p>
+          <ul class="stack-sm">
+            <li>Brand &amp; Character Design</li>
+            <li>Pop-up &amp; Spatial Design</li>
+            <li>Seasonal &amp; Installation</li>
+            <li>Exhibition &amp; Event</li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="label label--muted">Contact</p>
+          <ul class="stack-sm">
+            <li><a class="tlink" href="mailto:hello@certodesign.com">hello@certodesign.com</a></li>
+            <li><a class="tlink" href="tel:+8200000000">+82 (0)0 0000 0000</a></li>
+            <li>Seoul, Republic of Korea</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="label label--muted">© <span data-year>2026</span> CERTO DESIGN. All rights reserved.</p>
+      <p class="label label--muted">Creative Design Studio / Brand Experience Studio</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky inquiry -->
+<a class="sticky-cta" href="#inquiry" data-sticky-cta>
+  <span class="label">Project Inquiry</span>
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+
+<!-- Custom cursor -->
+<div class="cursor" data-cursor-el aria-hidden="true">
+  <span class="cursor__ring" data-cursor-label>View</span>
+  <span class="cursor__dot"></span>
+</div>
+
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

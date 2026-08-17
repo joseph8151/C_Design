@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project — CERTO DESIGN</title>
+<meta name="description" content="CERTO DESIGN 프로젝트 상세. 브랜드 공간, 캐릭터, 설치물, 시즌 연출 프로젝트 기록.">
+<meta name="theme-color" content="#f7f5f0">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="icon" href="assets/img/system/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/sections.css">
+<style>
+  .case { padding-top: clamp(6rem, 14vh, 10rem); }
+  .case__head { display: grid; gap: clamp(1.5rem, 4vw, 3rem); margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .case__title { font-size: clamp(2.4rem, 8vw, 7rem); }
+  .case__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem var(--gap);
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 760px) { .case__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .case__facts dt {
+    font-family: var(--font-display); font-size: 0.5625rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-40);
+    margin-bottom: 0.4rem;
+  }
+  .case__facts dd { margin: 0; font-size: 0.9375rem; }
+  .case__cover { margin-block: clamp(2rem, 5vw, 4rem); }
+  /* Case-study images keep their own proportions — nothing gets cropped here,
+     unlike the homepage grid where the frame ratio drives the layout. */
+  .case__cover .frame, .case__gallery .frame { aspect-ratio: auto; }
+  .case__cover .frame > img, .case__gallery .frame > img { height: auto; }
+  .case__body { display: grid; gap: clamp(1.5rem, 4vw, 3rem); margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+  @media (min-width: 900px) {
+    .case__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  .case__gallery { display: grid; gap: var(--gap); }
+  @media (min-width: 760px) {
+    .case__gallery { grid-template-columns: repeat(12, 1fr); }
+    .case__gallery figure { margin: 0; }
+    .case__gallery figure:nth-child(1) { grid-column: 1 / span 8; }
+    .case__gallery figure:nth-child(2) { grid-column: 9 / span 4; margin-top: 14%; }
+    .case__gallery figure:nth-child(3) { grid-column: 3 / span 8; margin-top: 2%; }
+  }
+  .case__gallery figure { margin: 0; }
+  .case__foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 1.5rem; margin-top: clamp(3rem, 7vw, 6rem); padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .case__missing { text-align: center; padding-block: clamp(4rem, 12vh, 8rem); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="nav is-stuck" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html" aria-label="CERTO DESIGN 홈">
+      <span class="nav__brand-mark">CERTO DESIGN</span>
+      <span class="nav__brand-sub">Creative Design Studio</span>
+    </a>
+    <nav class="nav__links" aria-label="주요 메뉴">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#create">What We Create</a>
+      <a href="index.html#seasonal">Seasonal</a>
+      <a href="index.html#studio">Studio</a>
+    </nav>
+    <a class="nav__cta" href="index.html#inquiry">
+      <span>Start a Project</span>
+      <span class="nav__cta-dot" aria-hidden="true"></span>
+    </a>
+  </div>
+</header>
+
+<main id="main" class="section case">
+  <div class="shell" data-case>
+    <p class="case__missing ko" data-case-loading>Loading project…</p>
+  </div>
+</main>
+
+<footer class="footer chapter-ink">
+  <div class="shell">
+    <div class="footer__bottom">
+      <p class="label label--muted">© <span data-year>2026</span> CERTO DESIGN</p>
+      <p class="label label--muted"><a class="tlink" href="index.html#inquiry">Start a Project →</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var root = document.querySelector("[data-case]");
+  var year = document.querySelector("[data-year]");
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  var slug = new URLSearchParams(location.search).get("slug") || "";
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function missing(message) {
+    root.innerHTML =
+      '<div class="case__missing stack">' +
+      '<p class="display display--lg">' + esc(message) + "</p>" +
+      '<p><a class="btn btn--ghost" href="index.html#work"><span>Back to Work</span></a></p>' +
+      "</div>";
+  }
+
+  function render(work) {
+    document.title = work.name + " — CERTO DESIGN";
+
+    var facts = [
+      ["Category", work.category],
+      ["Client", work.client],
+      ["Year", work.year],
+      ["Location", work.location]
+    ]
+      .filter(function (f) { return f[1]; })
+      .map(function (f) {
+        return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>";
+      })
+      .join("");
+
+    var scope = (work.scope || [])
+      .map(function (s) { return "<li>" + esc(s) + "</li>"; })
+      .join("");
+
+    var gallery = (work.gallery || [])
+      .map(function (src) {
+        return (
+          "<figure><div class=\"frame\"><img src=\"" + esc(src) +
+          '" alt="' + esc(work.name) + ' 프로젝트 이미지" loading="lazy" decoding="async"></div></figure>'
+        );
+      })
+      .join("");
+
+    root.innerHTML =
+      '<div class="case__head">' +
+        '<p class="label label--muted">' + esc(work.category || "Project") + "</p>" +
+        '<h1 class="display display--xxl case__title">' + esc(work.name) + "</h1>" +
+        '<dl class="case__facts">' + facts + "</dl>" +
+      "</div>" +
+      '<div class="case__cover"><div class="frame"><img src="' + esc(work.cover) +
+        '" alt="' + esc(work.name) + ' 대표 이미지" fetchpriority="high" decoding="async"></div></div>' +
+      '<div class="case__body">' +
+        '<p class="ko ko--lead">' + esc(work.summary || "") + "</p>" +
+        (scope ? '<div><p class="label label--muted" style="margin-bottom:1rem">Scope</p><ul class="chips">' + scope + "</ul></div>" : "") +
+      "</div>" +
+      '<div class="case__gallery">' + gallery + "</div>" +
+      '<div class="case__foot">' +
+        '<a class="tlink tlink--on label" href="index.html#work">← Back to Work</a>' +
+        '<a class="btn" href="index.html#inquiry"><span>Start a Project</span></a>' +
+      "</div>";
+
+    document.querySelectorAll(".frame").forEach(function (f) { f.classList.add("is-in"); });
+  }
+
+  if (!slug) { missing("Project not specified."); return; }
+
+  if (!window.fetch || location.protocol === "file:") {
+    missing("이 페이지는 웹 서버에서 열어야 프로젝트 데이터를 불러올 수 있습니다.");
+    return;
+  }
+
+  fetch("data/works.json", { cache: "no-cache" })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (data) {
+      var work = (data.works || []).filter(function (w) { return w.slug === slug; })[0];
+      if (!work) { missing("Project not found."); return; }
+      render(work);
+    })
+    .catch(function () { missing("프로젝트를 불러오지 못했습니다."); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+{
+  "_readme": "프로젝트 상세 페이지(project.html?slug=...) 데이터입니다. 각 항목의 slug 는 index.html 의 링크와 일치해야 합니다. 클라이언트명은 임시 표기이므로 실제 프로젝트로 교체하세요.",
+
+  "works": [
+    {
+      "slug": "aurora-popup",
+      "name": "Aurora Pop-up Flagship",
+      "category": "Pop-up Store",
+      "client": "Global Beauty Brand",
+      "year": "2025",
+      "location": "Seoul",
+      "scope": ["Concept", "Space", "Visual", "Object", "Installation"],
+      "summary": "브랜드의 신제품 세계관을 4주간의 팝업 공간으로 구현한 프로젝트. 파사드부터 내부 오브제, 그래픽, 포토존까지 하나의 장면으로 설계했습니다.",
+      "cover": "assets/img/works/w-01.svg",
+      "gallery": ["assets/img/works/f-popup.svg", "assets/img/works/w-09.svg", "assets/img/works/j-space.svg"]
+    },
+    {
+      "slug": "momo-character",
+      "name": "MOMO Character Universe",
+      "category": "Character / IP",
+      "client": "Entertainment Group",
+      "year": "2025",
+      "location": "Seoul",
+      "scope": ["Character", "3D", "Goods", "Space"],
+      "summary": "브랜드의 성격을 하나의 캐릭터로 정의하고, 2D 그래픽에서 3D 조형물과 공간 연출까지 확장한 IP 개발 프로젝트입니다.",
+      "cover": "assets/img/works/w-02.svg",
+      "gallery": ["assets/img/works/j-character.svg", "assets/img/works/j-object.svg", "assets/img/works/w-10.svg"]
+    },
+    {
+      "slug": "winter-atrium",
+      "name": "Winter Atrium",
+      "category": "Seasonal Installation",
+      "client": "Department Store, Seoul",
+      "year": "2024",
+      "location": "Seoul",
+      "scope": ["Concept", "Tree", "Decoration", "Installation"],
+      "summary": "백화점 아트리움 전체를 하나의 겨울 풍경으로 연출한 시즌 프로젝트. 대형 트리를 중심으로 층별 데코레이션까지 통합 설계했습니다.",
+      "cover": "assets/img/works/w-03.svg",
+      "gallery": ["assets/img/works/f-seasonal.svg", "assets/img/works/f-seasonal-2.svg", "assets/img/works/f-seasonal-3.svg"]
+    },
+    {
+      "slug": "orbit-object",
+      "name": "ORBIT Sculpture",
+      "category": "Custom Object",
+      "client": "Corporate Lobby",
+      "year": "2024",
+      "location": "Seoul",
+      "scope": ["Concept", "Object", "Production", "Installation"],
+      "summary": "기업 로비의 랜드마크가 되는 대형 조형물. 브랜드의 궤도와 확장을 형태 언어로 번역했습니다.",
+      "cover": "assets/img/works/w-04.svg",
+      "gallery": ["assets/img/works/w-12.svg", "assets/img/works/j-object.svg"]
+    },
+    {
+      "slug": "studio-identity",
+      "name": "Signal Identity System",
+      "category": "Brand Design",
+      "client": "F&B Group",
+      "year": "2024",
+      "location": "Seoul",
+      "scope": ["Brand Design", "Graphic System", "Application"],
+      "summary": "로고를 넘어 그래픽 시스템, 컬러, 타이포그래피, 공간 적용까지 아우르는 브랜드 아이덴티티 개발.",
+      "cover": "assets/img/works/w-05.svg",
+      "gallery": ["assets/img/works/d-branding.svg", "assets/img/works/w-08.svg"]
+    },
+    {
+      "slug": "terminal-retail",
+      "name": "Terminal — Retail Experience",
+      "category": "Spatial Design",
+      "client": "Shopping Mall",
+      "year": "2023",
+      "location": "Korea",
+      "scope": ["Concept", "Space", "VMD", "Installation"],
+      "summary": "브랜드 아이덴티티를 리테일 공간의 동선과 비주얼 머천다이징으로 확장한 대형 공간 프로젝트.",
+      "cover": "assets/img/works/w-06.svg",
+      "gallery": ["assets/img/works/d-space.svg", "assets/img/works/hero-space.svg"]
+    },
+    {
+      "slug": "night-exhibition",
+      "name": "Night Garden Exhibition",
+      "category": "Exhibition",
+      "client": "Cultural Foundation",
+      "year": "2023",
+      "location": "Seoul",
+      "scope": ["Concept", "Exhibition Design", "Graphic", "Lighting"],
+      "summary": "전시의 서사를 공간의 순서로 번역한 프로젝트. 관람 동선 전체가 하나의 장면이 되도록 설계했습니다.",
+      "cover": "assets/img/works/w-07.svg",
+      "gallery": ["assets/img/works/d-event.svg", "assets/img/works/j-experience.svg"]
+    },
+    {
+      "slug": "field-campaign",
+      "name": "FIELD Creative Campaign",
+      "category": "Creative Campaign",
+      "client": "Fashion Label",
+      "year": "2023",
+      "location": "Seoul",
+      "scope": ["Concept", "Art Direction", "Graphic", "Installation"],
+      "summary": "시즌 캠페인의 키비주얼부터 매장 설치물까지, 온·오프라인을 하나의 그래픽 언어로 묶은 캠페인.",
+      "cover": "assets/img/works/w-08.svg",
+      "gallery": ["assets/img/works/d-experience.svg", "assets/img/works/w-05.svg"]
+    },
+    {
+      "slug": "holiday-landmark",
+      "name": "Holiday Landmark",
+      "category": "Seasonal",
+      "client": "Shopping Mall",
+      "year": "2024",
+      "location": "Korea",
+      "scope": ["Concept", "Tree", "Installation"],
+      "summary": "도시의 겨울을 대표하는 랜드마크가 되도록 스케일과 디테일을 함께 설계한 시즌 설치 프로젝트.",
+      "cover": "assets/img/works/w-11.svg",
+      "gallery": ["assets/img/works/f-seasonal.svg", "assets/img/works/hero-tree.svg"]
+    },
+    {
+      "slug": "totem-object",
+      "name": "Totem Object",
+      "category": "Installation",
+      "client": "Brand Space",
+      "year": "2024",
+      "location": "Seoul",
+      "scope": ["Object", "Production", "Installation"],
+      "summary": "브랜드의 심볼을 수직 조형물로 번역한 설치 작업. 공간의 중심을 잡는 오브제로 기능합니다.",
+      "cover": "assets/img/works/w-12.svg",
+      "gallery": ["assets/img/works/hero-object.svg", "assets/img/works/j-object.svg"]
+    },
+    {
+      "slug": "arcade-popup",
+      "name": "Arcade Pop-up",
+      "category": "Pop-up Store",
+      "client": "Retail Brand",
+      "year": "2023",
+      "location": "Seoul",
+      "scope": ["Concept", "Space", "Graphic", "Object"],
+      "summary": "짧은 기간 동안 강한 인상을 남기는 것을 목표로, 파사드와 내부를 하나의 그래픽 장치로 구성했습니다.",
+      "cover": "assets/img/works/w-09.svg",
+      "gallery": ["assets/img/works/hero-popup.svg", "assets/img/works/d-popup.svg"]
+    },
+    {
+      "slug": "pebble-mascot",
+      "name": "Pebble Mascot",
+      "category": "Character",
+      "client": "Public Space",
+      "year": "2023",
+      "location": "Korea",
+      "scope": ["Character", "Mascot", "Goods"],
+      "summary": "공공 공간의 친근한 얼굴이 되는 마스코트. 표정과 비율을 다양한 매체에 맞게 시스템으로 정리했습니다.",
+      "cover": "assets/img/works/w-10.svg",
+      "gallery": ["assets/img/works/hero-character.svg", "assets/img/works/d-character.svg"]
+    }
+  ]
+}
