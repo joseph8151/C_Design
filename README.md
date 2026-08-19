@@ -58,30 +58,72 @@ python3 -m http.server 8000
 - `_redirects` — `/home`, `/work` 같은 별칭 주소
 - `functions/api/inquiry.js` — 문의·상담 폼 수신 엔드포인트 (`POST /api/inquiry`)
 
-### 문의 폼 수신 설정 (중요)
+### 문의 폼 수신 설정 — 이메일 (중요)
 
-**환경 변수를 설정하기 전까지 폼은 접수되지 않습니다.** 설정이 없으면 서버가
-성공을 가장하지 않고 `503` 과 함께 "이메일로 보내달라"는 안내를 반환합니다.
+**환경 변수를 설정하기 전까지 폼은 접수되지 않습니다.** 설정이 없으면 서버가 성공을
+가장하지 않고 `503` 과 함께 "이메일로 보내달라"는 안내를 반환합니다.
 
-Cloudflare Pages → **Settings → Environment variables** 에서 아래 중 원하는 방식을 설정하세요.
-둘 다 설정하면 양쪽으로 모두 전달됩니다.
+Cloudflare Workers 환경에서는 SMTP를 직접 쓸 수 없어 이메일 API가 필요합니다.
+[Resend](https://resend.com) 무료 플랜(하루 100통 / 월 3,000통)으로 설정합니다.
 
-| 변수 | 설명 |
+#### 1단계 — Resend 가입 후 API 키 발급
+
+1. [resend.com](https://resend.com) 가입 (**문의를 받을 이메일 주소로 가입하세요**)
+2. **API Keys → Create API Key** → 생성된 `re_...` 키 복사
+
+#### 2단계 — Cloudflare Pages에 환경 변수 등록
+
+Cloudflare 대시보드 → 해당 Pages 프로젝트 → **Settings → Environment variables**
+→ **Production** 에 추가:
+
+| 변수 | 값 |
 |---|---|
-| `INQUIRY_WEBHOOK_URL` | Slack·Discord·Zapier 등 웹훅 주소. 가장 간단합니다. |
-| `RESEND_API_KEY` | [Resend](https://resend.com) API 키 (이메일 발송) |
-| `INQUIRY_TO` | 수신 이메일 주소 (`RESEND_API_KEY` 와 함께 사용) |
-| `INQUIRY_FROM` | 발신 주소. Resend에서 인증한 도메인이어야 합니다. |
+| `RESEND_API_KEY` | 1단계에서 복사한 `re_...` 키 |
+| `INQUIRY_TO` | 문의를 받을 이메일 주소 |
 
-추가로 **Settings → Functions → KV namespace bindings** 에서 `INQUIRIES` 라는 이름으로
-KV를 바인딩하면 모든 접수 건이 저장되어, 메일·웹훅 발송이 실패해도 기록이 남습니다.
+> ⚠️ **환경 변수를 추가한 뒤 반드시 재배포해야 적용됩니다.**
+> Deployments → 최신 배포 → **Retry deployment**
 
-폼은 다음을 처리합니다.
+이 상태에서 바로 문의가 이메일로 들어옵니다. 받은 메일에 **그대로 회신하면 문의자에게
+전달**되도록 `Reply-To` 가 설정되어 있습니다.
+
+#### 3단계 (선택) — 자기 도메인으로 발송
+
+2단계까지만 하면 발신 주소가 Resend 기본값(`onboarding@resend.dev`)이고,
+**Resend 계정 소유자 이메일로만 수신**됩니다. 개인 도메인을 쓰고 다른 주소로도 받으려면:
+
+1. Resend → **Domains** 에서 도메인 추가 후 안내대로 DNS 레코드 등록
+   (Cloudflare에서 도메인을 관리 중이므로 DNS 추가가 간단합니다)
+2. 환경 변수 추가:
+
+| 변수 | 값 예시 |
+|---|---|
+| `INQUIRY_FROM` | `CERTO DESIGN <hello@yourdomain.com>` |
+| `INQUIRY_AUTOREPLY` | `true` — 문의자에게 접수 확인 메일 자동 발송 |
+
+`INQUIRY_AUTOREPLY` 는 도메인 인증을 마친 뒤에만 동작합니다. 자동 회신이 실패해도
+문의 접수 자체는 정상 처리됩니다.
+
+#### 보조 설정 (선택)
+
+| 변수 / 바인딩 | 설명 |
+|---|---|
+| `INQUIRY_WEBHOOK_URL` | Slack·Discord 등으로도 동시에 알림을 받고 싶을 때 |
+| KV 바인딩 `INQUIRIES` | **Settings → Functions → KV namespace bindings** 에서 등록하면 모든 접수 건이 저장되어, 메일 발송이 실패해도 기록이 남습니다. 권장. |
+
+#### 폼이 처리하는 것
 
 - 필수값(이름·이메일)과 이메일 형식 검증 — 클라이언트와 서버 양쪽
 - **개인정보 수집·이용 동의 체크박스** — 미동의 시 서버에서도 거부
 - 봇 차단용 honeypot 필드 (사람에게는 보이지 않음)
 - 입력 길이 제한 (설명 5,000자 등)
+- 메일 본문의 사용자 입력은 HTML 이스케이프 처리
+
+#### 문제가 생기면
+
+Cloudflare 대시보드 → Pages 프로젝트 → **Functions → Real-time Logs** 에서
+`inquiry delivery failed:` 로그를 확인하세요. Resend가 거절한 이유(키 오류,
+도메인 미인증 등)가 그대로 기록됩니다.
 
 ### 단일 파일 번들
 
