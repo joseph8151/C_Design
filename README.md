@@ -21,6 +21,42 @@ python3 -m http.server 8000
 > 브라우저 보안 정책상 `data/*.json` 을 읽지 못해 통계 숫자는 내장 기본값으로 표시되고
 > 프로젝트 상세 페이지(`project.html`)는 열리지 않습니다. 반드시 웹 서버로 확인하세요.
 
+## 배포
+
+### GitHub Pages (정식 배포)
+
+`.github/workflows/deploy.yml` 이 작업 브랜치에 푸시될 때마다 저장소 루트를 그대로 게시합니다.
+**최초 1회만 저장소 설정이 필요합니다.**
+
+1. **Settings → Pages → Build and deployment → Source: `GitHub Actions`**
+2. **Settings → Actions → General → Workflow permissions: `Read and write permissions`**
+3. Actions 탭에서 `Deploy to GitHub Pages` 워크플로 **Re-run**
+
+이후 주소: `https://joseph8151.github.io/C_Design/`
+
+> 설정 전에는 워크플로가 `Resource not accessible by integration` 으로 실패합니다.
+> 사이트 빌드 문제가 아니라 게시 권한 문제이며, 위 설정 후 정상 동작합니다.
+
+배포 전에 워크플로가 `tools/make_artwork.py` 를 다시 실행해 커밋된 SVG와 생성기가
+일치하는지 검증합니다. 이미지를 실제 사진으로 교체하면 이 단계는 제거하세요.
+
+### 단일 파일 번들
+
+CSS·JS·이미지·데이터를 하나의 HTML로 합칩니다. 파일 하나만 올릴 수 있는 환경이나
+공유용 프리뷰에 사용합니다.
+
+```bash
+python3 tools/build_bundle.py              # dist/certo-design.html
+python3 tools/build_bundle.py --fragment   # 문서 셸을 호스트가 제공하는 경우
+```
+
+번들에서는 두 가지가 달라집니다.
+
+- 한글 폰트가 Pretendard(jsDelivr) → **Gothic A1**(Google Fonts)로 교체됩니다.
+  번들은 Google Fonts 외 외부 호스트를 참조하지 않습니다.
+- 파일이 하나뿐이라 프로젝트 상세 링크가 `#work` 로 대체됩니다.
+  상세 페이지가 필요하면 정식 배포본을 사용하세요.
+
 ## 파일 구조
 
 ```
@@ -34,6 +70,8 @@ assets/img/system/      파비콘
 data/site.json          ★ 관리자 편집: 숫자 · 연락처
 data/works.json         ★ 관리자 편집: 프로젝트 상세 데이터
 tools/make_artwork.py   임시 이미지 생성기 (실제 사진으로 교체 시 불필요)
+tools/build_bundle.py   단일 파일 번들러 (dist/ 로 출력, git 추적 안 함)
+.github/workflows/      GitHub Pages 자동 배포
 ```
 
 ---

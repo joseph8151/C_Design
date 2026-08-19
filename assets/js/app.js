@@ -451,6 +451,12 @@
   function initStats() {
     if (!$("[data-stats]")) return;
 
+    /* A single-file build embeds the data directly — no fetch needed. */
+    if (window.CERTO_SITE_DATA && window.CERTO_SITE_DATA.stats) {
+      paintStats(window.CERTO_SITE_DATA.stats);
+      return;
+    }
+
     if (!window.fetch || location.protocol === "file:") {
       paintStats(FALLBACK_STATS);
       return;

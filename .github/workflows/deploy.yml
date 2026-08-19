@@ -31,9 +31,33 @@ jobs:
           git diff --exit-code -- assets/img/works
 
       - name: Configure Pages
+        id: pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
+
+      # The workflow token cannot create a Pages site on its own in every
+      # repository. When that is the blocker, say so in plain language rather
+      # than leaving a bare "Resource not accessible by integration".
+      - name: Explain Pages setup
+        if: failure() && steps.pages.outcome == 'failure'
+        run: |
+          {
+            echo "## GitHub Pages is not enabled yet"
+            echo
+            echo "The site built fine — only publishing is blocked."
+            echo
+            echo "Enable it once, then re-run this workflow:"
+            echo
+            echo "1. Repository **Settings → Pages**"
+            echo "2. **Build and deployment → Source: GitHub Actions**"
+            echo "3. Also check **Settings → Actions → General →"
+            echo "   Workflow permissions** is *Read and write permissions*"
+            echo
+            echo "The site will then be served at"
+            echo "\`https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::GitHub Pages is not enabled. Settings -> Pages -> Source: GitHub Actions, then re-run."
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
