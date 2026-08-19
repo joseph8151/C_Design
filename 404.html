@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Not Found — CERTO DESIGN</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f5f0">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="icon" href="/assets/img/system/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/css/base.css">
+<link rel="stylesheet" href="/assets/css/sections.css">
+<style>
+  .lost {
+    min-height: 100vh;
+    display: grid;
+    align-content: center;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    padding-block: clamp(5rem, 14vh, 9rem);
+  }
+  .lost__code {
+    font-size: clamp(5rem, 26vw, 22rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+  }
+  .lost__rule { display: flex; align-items: baseline; gap: clamp(1rem, 3vw, 2.5rem); }
+  .lost__rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+    transform: translateY(-0.35em);
+  }
+  .lost__body { display: grid; gap: clamp(1.25rem, 3vw, 2rem); max-width: 46ch; }
+  .lost__links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+</style>
+</head>
+<body>
+<main class="shell lost">
+  <p class="lost__rule">
+    <span class="index">(404)</span>
+    <span class="label">Page Not Found</span>
+  </p>
+
+  <h1 class="display lost__code">404</h1>
+
+  <div class="lost__body">
+    <p class="display display--lg">This page has been taken down.</p>
+    <p class="ko">
+      찾으시는 페이지가 이동했거나 더 이상 존재하지 않습니다.
+      아래에서 프로젝트를 이어서 보시거나, 바로 문의해 주세요.
+    </p>
+    <div class="lost__links">
+      <a class="btn" href="/"><span>Back to Home</span></a>
+      <a class="btn btn--ghost" href="/#work"><span>Selected Works</span></a>
+      <a class="btn btn--ghost" href="/#inquiry"><span>Start a Project</span></a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

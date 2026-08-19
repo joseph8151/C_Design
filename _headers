@@ -1,0 +1,24 @@
+# Cloudflare Pages response headers.
+# Asset filenames are not content-hashed, so nothing gets a long immutable
+# cache — a stale stylesheet would outlive a deploy.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), interest-cohort=()
+
+# Pages are revalidated every request so a deploy is visible immediately.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Admin-editable content: short cache so edits land quickly.
+/data/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Styles, scripts and imagery: cached for an hour, then revalidated.
+/assets/*
+  Cache-Control: public, max-age=3600, must-revalidate

@@ -509,6 +509,18 @@
     function validate() {
       var ok = true;
       $$("input, select, textarea", form).forEach(function (field) {
+        if (field.closest(".field--hp")) return;
+
+        if (field.type === "checkbox") {
+          var box = field.closest(".consent");
+          if (box) {
+            var bad = field.hasAttribute("required") && !field.checked;
+            box.classList.toggle("is-invalid", bad);
+            if (bad) ok = false;
+          }
+          return;
+        }
+
         setError(field, "");
         var value = field.value.trim();
         if (field.hasAttribute("required") && !value) {
@@ -527,7 +539,12 @@
       if (status) { status.textContent = ""; status.classList.remove("is-ok"); }
 
       if (!validate()) {
-        if (status) status.textContent = "입력하신 내용을 다시 확인해 주세요.";
+        var consentBad = $(".consent.is-invalid", form);
+        if (status) {
+          status.textContent = consentBad
+            ? "개인정보 수집·이용에 동의해 주세요."
+            : "입력하신 내용을 다시 확인해 주세요.";
+        }
         var firstBad = $(".field.is-invalid input, .field.is-invalid select, .field.is-invalid textarea", form);
         if (firstBad) firstBad.focus();
         return;
@@ -535,6 +552,7 @@
 
       var data = {};
       new FormData(form).forEach(function (value, key) { data[key] = value; });
+      data.consent = !!$("#f-consent", form) && $("#f-consent", form).checked;
 
       var endpoint = form.dataset.endpoint;
 
@@ -545,18 +563,26 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(data)
         })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); return r; })
+          .then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (body) {
+              if (!r.ok || body.ok === false) throw new Error(body.error || "요청 실패");
+              return body;
+            });
+          })
           .then(function () {
             form.reset();
+            var box = $(".consent", form);
+            if (box) box.classList.remove("is-invalid");
             if (status) {
               status.classList.add("is-ok");
               status.textContent = "문의가 접수되었습니다. 영업일 기준 2일 이내에 연락드리겠습니다.";
             }
           })
-          .catch(function () {
+          .catch(function (err) {
             if (status) {
               status.textContent =
-                "전송에 실패했습니다. hello@certodesign.com 으로 직접 보내주세요.";
+                (err && err.message ? err.message + " " : "전송에 실패했습니다. ") +
+                "hello@certodesign.com 으로 직접 보내주세요.";
             }
           });
         return;

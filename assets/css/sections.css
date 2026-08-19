@@ -1175,3 +1175,124 @@
 @media (min-width: 760px) {
   .footer { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
 }
+
+/* --------------------------------------------------------------------------
+   CONSENT + BUSINESS IDENTITY
+   -------------------------------------------------------------------------- */
+
+/* Honeypot: reachable by bots, never by people or screen readers. */
+.field--hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.consent {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  padding-top: clamp(1.25rem, 3vw, 1.75rem);
+  border-top: 1px solid var(--rule);
+}
+
+/* The native box is kept in the DOM for semantics and keyboard use; the
+   visible control is a span, which is the only way to draw a real tick that
+   renders identically across browsers. */
+.consent__input {
+  position: absolute;
+  width: 1.15rem;
+  height: 1.15rem;
+  opacity: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.consent__label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  cursor: pointer;
+}
+
+.consent__box {
+  position: relative;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.15rem;
+  border: 1px solid var(--ink-40);
+  background: transparent;
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+
+.consent__box::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 0.3rem;
+  height: 0.55rem;
+  border: solid var(--paper);
+  border-width: 0 2px 2px 0;
+  transform: translate(-50%, -58%) rotate(45deg) scale(0.6);
+  opacity: 0;
+  transition: opacity 0.2s var(--ease), transform 0.25s var(--ease);
+}
+
+.consent__input:checked + .consent__label .consent__box {
+  background: var(--flame);
+  border-color: var(--flame);
+}
+.consent__input:checked + .consent__label .consent__box::after {
+  opacity: 1;
+  transform: translate(-50%, -58%) rotate(45deg) scale(1);
+}
+
+.consent__input:focus-visible + .consent__label .consent__box {
+  outline: 2px solid var(--flame);
+  outline-offset: 3px;
+}
+
+.consent__copy {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: -0.012em;
+  word-break: keep-all;
+}
+.consent__copy strong { font-weight: 600; }
+.consent__copy > span { color: var(--ink-40); font-size: 0.75rem; line-height: 1.65; }
+
+.consent.is-invalid .consent__box { border-color: var(--flame); }
+
+/* Legal identity block — small, factual, always present. */
+.footer__legal {
+  padding-block: clamp(1.25rem, 3vw, 1.75rem);
+  border-top: 1px solid var(--rule);
+}
+
+.biz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem clamp(1rem, 2.4vw, 2.25rem);
+  margin: 0;
+}
+.biz > div { display: flex; gap: 0.5rem; align-items: baseline; }
+.biz dt {
+  font-family: var(--font-display);
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-40);
+  white-space: nowrap;
+}
+.biz dd {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  letter-spacing: -0.01em;
+}
+.biz__addr { flex: 1 1 22rem; }

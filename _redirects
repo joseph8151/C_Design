@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects.
+# /contact and /project resolve to their .html files automatically, so only
+# genuine aliases belong here.
+/home     /        301
+/work     /#work   301

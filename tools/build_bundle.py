@@ -67,8 +67,9 @@ def build(fragment: bool = False) -> str:
     html = re.sub(r'\n *<link rel="icon"[^>]*>', "", html)
     html = re.sub(r'\n *<script src="assets/js/app\.js" defer></script>', "", html)
 
-    # A single file has nowhere to send project detail links.
+    # A single file has nowhere to send the other pages' links.
     html = re.sub(r'href="project\.html\?slug=[^"]*"', 'href="#work"', html)
+    html = re.sub(r'href="contact\.html"', 'href="#inquiry"', html)
 
     head_extra = (
         FONT_LINK

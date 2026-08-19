@@ -40,6 +40,49 @@ python3 -m http.server 8000
 배포 전에 워크플로가 `tools/make_artwork.py` 를 다시 실행해 커밋된 SVG와 생성기가
 일치하는지 검증합니다. 이미지를 실제 사진으로 교체하면 이 단계는 제거하세요.
 
+### Cloudflare Pages (현재 사용 중)
+
+저장소를 Cloudflare Pages에 직접 연결해 사용합니다. 빌드 과정이 없으므로 설정은 다음과 같습니다.
+
+| 항목 | 값 |
+|---|---|
+| Framework preset | **None** |
+| Build command | *(비워 둠)* |
+| Build output directory | `/` |
+| Production branch | `claude/certo-design-homepage-redesign-ux8efb` |
+
+저장소에 포함된 Cloudflare 전용 파일:
+
+- `_headers` — 캐시·보안 헤더. 파일명에 해시가 없으므로 HTML은 매 요청 재검증하고
+  에셋은 1시간 캐시 후 재검증합니다. 배포 즉시 반영됩니다.
+- `_redirects` — `/home`, `/work` 같은 별칭 주소
+- `functions/api/inquiry.js` — 문의·상담 폼 수신 엔드포인트 (`POST /api/inquiry`)
+
+### 문의 폼 수신 설정 (중요)
+
+**환경 변수를 설정하기 전까지 폼은 접수되지 않습니다.** 설정이 없으면 서버가
+성공을 가장하지 않고 `503` 과 함께 "이메일로 보내달라"는 안내를 반환합니다.
+
+Cloudflare Pages → **Settings → Environment variables** 에서 아래 중 원하는 방식을 설정하세요.
+둘 다 설정하면 양쪽으로 모두 전달됩니다.
+
+| 변수 | 설명 |
+|---|---|
+| `INQUIRY_WEBHOOK_URL` | Slack·Discord·Zapier 등 웹훅 주소. 가장 간단합니다. |
+| `RESEND_API_KEY` | [Resend](https://resend.com) API 키 (이메일 발송) |
+| `INQUIRY_TO` | 수신 이메일 주소 (`RESEND_API_KEY` 와 함께 사용) |
+| `INQUIRY_FROM` | 발신 주소. Resend에서 인증한 도메인이어야 합니다. |
+
+추가로 **Settings → Functions → KV namespace bindings** 에서 `INQUIRIES` 라는 이름으로
+KV를 바인딩하면 모든 접수 건이 저장되어, 메일·웹훅 발송이 실패해도 기록이 남습니다.
+
+폼은 다음을 처리합니다.
+
+- 필수값(이름·이메일)과 이메일 형식 검증 — 클라이언트와 서버 양쪽
+- **개인정보 수집·이용 동의 체크박스** — 미동의 시 서버에서도 거부
+- 봇 차단용 honeypot 필드 (사람에게는 보이지 않음)
+- 입력 길이 제한 (설명 5,000자 등)
+
 ### 단일 파일 번들
 
 CSS·JS·이미지·데이터를 하나의 HTML로 합칩니다. 파일 하나만 올릴 수 있는 환경이나
@@ -61,7 +104,11 @@ python3 tools/build_bundle.py --fragment   # 문서 셸을 호스트가 제공�
 
 ```
 index.html              메인 홈페이지 (전 섹션)
+contact.html            상담 신청 페이지 (전용 폼 + 상담 프로세스)
 project.html            프로젝트 상세 템플릿 (?slug=... 로 data/works.json 을 읽음)
+404.html                없는 페이지 안내
+functions/api/          Cloudflare Pages Function (문의 접수 엔드포인트)
+_headers / _redirects   Cloudflare Pages 캐시·헤더·별칭 설정
 assets/css/base.css     디자인 토큰 · 타이포그래피 · 공통 컴포넌트
 assets/css/sections.css 섹션별 레이아웃
 assets/js/app.js        인터랙션 전체
@@ -107,20 +154,37 @@ tools/build_bundle.py   단일 파일 번들러 (dist/ 로 출력, git 추적 �
 실제 프로젝트로 교체하세요.** 메인 페이지의 프로젝트 목록은 편집 레이아웃이 프로젝트마다
 다르게 짜여 있어 `index.html` 에서 직접 수정합니다.
 
-### 3. 연락처
+### 3. 연락처 · 사업자 정보
 
-`index.html` 과 `project.html` 의 `hello@certodesign.com`, 전화번호, 주소를 실제 정보로 바꾸세요.
+법적 표기가 필요한 정보이므로 JS 없이도 보이도록 **각 페이지의 푸터 HTML에 직접** 적혀 있습니다
+(`index.html`, `contact.html`, `project.html`). `data/site.json` 에는 중복해서 두지 않았습니다.
 
-### 4. 문의 폼 연동
+현재 반영된 사업자 정보:
 
-기본 상태에서는 메일 앱으로 내용을 전달합니다(전송 실패 없음). 실제 서버로 받으려면
-`index.html` 의 `<form class="form" data-form ...>` 에 엔드포인트를 추가하세요.
+| | |
+|---|---|
+| 상호 | 체르토 드라이브 |
+| 대표 | 김형기 |
+| 사업자등록번호 | 654-60-00645 |
+| 주소 | 서울특별시 서초구 강남대로8길 39-26, 2층 A9호 (양재동) |
+
+> ⚠️ **이메일과 전화번호는 아직 임시값입니다.** `hello@certodesign.com` 과
+> `+82 (0)0 0000 0000` 을 실제 정보로 바꿔 주세요. 3개 페이지에 모두 있습니다.
+>
+> 사업자등록증의 상호는 **체르토 드라이브**이고 사이트 브랜드명은 **CERTO DESIGN** 입니다.
+> 푸터에는 법인 상호를, 그 외에는 브랜드명을 쓰고 있습니다. 다르게 표기하시려면 알려주세요.
+> 생년월일 등 개인정보는 사이트에 넣지 않았습니다.
+
+### 4. 문의 폼
+
+홈페이지 하단 문의 폼과 `contact.html` 상담 폼 모두 `/api/inquiry` 로 전송됩니다.
+수신 설정은 위 **문의 폼 수신 설정** 을 참고하세요.
+
+다른 서비스(예: Formspree)로 바꾸려면 두 파일의 `data-endpoint` 값만 교체하면 됩니다.
 
 ```html
-<form class="form" data-form data-endpoint="https://api.example.com/inquiry" novalidate>
+<form class="form" data-form data-endpoint="https://example.com/f/xxxx" novalidate>
 ```
-
-지정하면 폼 내용을 JSON(`POST`)으로 전송하고, 성공/실패 메시지를 폼 하단에 표시합니다.
 
 ---
 
