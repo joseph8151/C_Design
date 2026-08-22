@@ -1,0 +1,15 @@
+{
+  "name": "certo-design",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CERTO DESIGN — Creative Design Studio / Brand Experience Studio website",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "artwork": "python3 tools/make_artwork.py",
+    "bundle": "python3 tools/build_bundle.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.125.0"
+  }
+}

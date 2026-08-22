@@ -19,7 +19,7 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "assets" / "img" / "works"
+OUT = ROOT / "public" / "assets" / "img" / "works"
 
 # --- palettes -------------------------------------------------------------
 # ground, ink, [primary, secondary, tertiary], light

@@ -1,0 +1,20 @@
+{
+  // Cloudflare Workers deployment. The dashboard runs `wrangler versions
+  // upload`, which reads this file to learn what to publish.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "certo-design",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-08-15",
+
+  // The whole static site. Keeping it in its own directory means tooling,
+  // docs and workflows are never uploaded to the public origin.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}

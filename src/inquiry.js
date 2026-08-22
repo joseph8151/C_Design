@@ -1,6 +1,6 @@
 /**
- * Cloudflare Pages Function — 상담/프로젝트 문의 접수
- * POST /api/inquiry
+ * 상담/프로젝트 문의 접수 — POST /api/inquiry
+ * src/worker.js 가 이 경로를 이 핸들러로 넘깁니다.
  *
  * Delivery is configured entirely through environment variables, so the studio
  * can change where enquiries land without touching this file:
@@ -50,7 +50,7 @@ function clean(value, key) {
   return value.trim().slice(0, max);
 }
 
-export async function onRequestPost({ request, env }) {
+export async function handleInquiry(request, env) {
   let payload;
   try {
     payload = await request.json();
@@ -201,9 +201,4 @@ export async function onRequestPost({ request, env }) {
   }
 
   return json({ ok: true });
-}
-
-// Method-specific handlers take precedence, so this only ever sees non-POST.
-export function onRequest() {
-  return new Response("Method Not Allowed", { status: 405, headers: { Allow: "POST" } });
 }

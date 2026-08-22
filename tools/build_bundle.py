@@ -22,6 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SITE = ROOT / "public"
 DIST = ROOT / "dist"
 
 # The bundle may only reference Google Fonts, so the Korean face is swapped
@@ -41,13 +42,13 @@ def data_uri(path: Path) -> str:
 
 
 def build(fragment: bool = False) -> str:
-    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    html = (SITE / "index.html").read_text(encoding="utf-8")
     css = "\n".join(
-        (ROOT / "assets" / "css" / name).read_text(encoding="utf-8")
+        (SITE / "assets" / "css" / name).read_text(encoding="utf-8")
         for name in ("base.css", "sections.css")
     )
-    js = (ROOT / "assets" / "js" / "app.js").read_text(encoding="utf-8")
-    site = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
+    js = (SITE / "assets" / "js" / "app.js").read_text(encoding="utf-8")
+    site = json.loads((SITE / "data" / "site.json").read_text(encoding="utf-8"))
 
     # Korean face swap, applied to the token so every rule follows.
     css = css.replace(
@@ -57,7 +58,7 @@ def build(fragment: bool = False) -> str:
 
     # Every image becomes a data URI — src attributes and the data-img
     # attributes the discipline hover reads from alike.
-    for svg in sorted((ROOT / "assets" / "img" / "works").glob("*.svg")):
+    for svg in sorted((SITE / "assets" / "img" / "works").glob("*.svg")):
         html = html.replace(f"assets/img/works/{svg.name}", data_uri(svg))
 
     # Strip the external stylesheet/link/script tags we are replacing.
